@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRIVE — Vehicle Rental System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar">
+  <a href="#" class="nav-brand" data-page="home">DRIVE<span>.</span></a>
+
+  <ul class="nav-links">
+    <li><a href="#" data-page="home">Home</a></li>
+    <li><a href="#" data-page="vehicles">Vehicles</a></li>
+    <li><a href="#" data-page="my-bookings">My Bookings</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <!-- Admin nav item -->
+    <div id="navAdmin" style="display:none">
+      <a href="#" data-page="admin" class="btn btn-sm" style="background:rgba(240,165,0,0.1);color:var(--accent);border:1px solid rgba(240,165,0,0.3)">⚙️ Admin</a>
+    </div>
+
+    <!-- Auth buttons -->
+    <div id="navAuth" style="display:flex;gap:8px">
+      <a href="#" data-page="login" class="btn btn-sm btn-secondary">Sign In</a>
+      <a href="#" data-page="register" class="btn btn-sm btn-primary">Register</a>
+    </div>
+
+    <!-- User info -->
+    <div id="navUser" class="nav-user" style="display:none"></div>
+  </div>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="main-content">
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page active" style="padding:0;max-width:100%">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>●</span> Available Now
+        </div>
+        <h1 class="hero-title">
+          YOUR RIDE,
+          <em>YOUR RULES</em>
+        </h1>
+        <p class="hero-desc">
+          Premium vehicle rentals for every journey. Cars, bikes, SUVs, and more — 
+          transparent pricing, instant booking, zero hassle.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-page="vehicles" style="font-size:15px;padding:12px 28px">
+            🔍 Browse Vehicles
+          </button>
+          <button class="btn btn-secondary" data-page="register" style="font-size:15px;padding:12px 28px">
+            Get Started Free
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">50+</div>
+            <div class="hero-stat-label">Vehicles</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">24/7</div>
+            <div class="hero-stat-label">Support</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">₹400</div>
+            <div class="hero-stat-label">From / Day</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section style="padding:64px 32px;background:var(--bg2);border-top:1px solid var(--border)">
+      <div style="max-width:1280px;margin:0 auto">
+        <h2 style="font-family:var(--font-display);font-size:36px;letter-spacing:2px;text-align:center;margin-bottom:8px">WHY CHOOSE US</h2>
+        <p style="text-align:center;color:var(--text2);margin-bottom:40px">Built for the modern traveler</p>
+
+        <div class="grid-3">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;text-align:center">
+            <div style="font-size:48px;margin-bottom:16px">🔑</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;letter-spacing:1px;margin-bottom:8px">INSTANT BOOKING</h3>
+            <p style="color:var(--text2);font-size:14px">Book any vehicle in under 2 minutes. No paperwork, no waiting.</p>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;text-align:center">
+            <div style="font-size:48px;margin-bottom:16px">💰</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;letter-spacing:1px;margin-bottom:8px">BEST PRICES</h3>
+            <p style="color:var(--text2);font-size:14px">Transparent pricing with no hidden charges. Pay only what you see.</p>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;text-align:center">
+            <div style="font-size:48px;margin-bottom:16px">🛡️</div>
+            <h3 style="font-family:var(--font-display);font-size:22px;letter-spacing:1px;margin-bottom:8px">FULLY INSURED</h3>
+            <p style="color:var(--text2);font-size:14px">All vehicles are fully insured and regularly maintained for your safety.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== VEHICLES PAGE ===== -->
+  <div id="page-vehicles" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">FLEET</div>
+        <div class="page-subtitle">Choose from our premium collection</div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <div class="search-field" style="flex:2">
+        <label>Search</label>
+        <input type="text" id="vehicleSearch" placeholder="Search by name, brand, model..." oninput="App.filterVehicles()">
+      </div>
+    </div>
+
+    <!-- Type Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Types</button>
+      <button class="filter-btn" data-filter="car">🚗 Cars</button>
+      <button class="filter-btn" data-filter="suv">🚙 SUVs</button>
+      <button class="filter-btn" data-filter="bike">🏍️ Bikes</button>
+      <button class="filter-btn" data-filter="truck">🚛 Trucks</button>
+      <button class="filter-btn" data-filter="van">🚐 Vans</button>
+    </div>
+
+    <!-- Status Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Status</button>
+      <button class="filter-btn" data-filter="available">Available</button>
+      <button class="filter-btn" data-filter="rented">Rented</button>
+    </div>
+
+    <!-- Vehicles Grid -->
+    <div class="grid-3" id="vehiclesGrid">
+      <div class="loading-overlay"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== MY BOOKINGS PAGE ===== -->
+  <div id="page-my-bookings" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">MY BOOKINGS</div>
+        <div class="page-subtitle">Track all your vehicle rentals</div>
+      </div>
+      <button class="btn btn-primary" onclick="App.loadPage('vehicles')">+ New Booking</button>
+    </div>
+    <div id="myBookingsList"></div>
+  </div>
+
+  <!-- ===== ADMIN PAGE ===== -->
+  <div id="page-admin" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">ADMIN PANEL</div>
+        <div class="page-subtitle">Manage vehicles, bookings, and customers</div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="stat-card">
+        <div class="stat-icon">🚗</div>
+        <div class="stat-label">Total Vehicles</div>
+        <div class="stat-value" id="statTotalVehicles">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Available</div>
+        <div class="stat-value" id="statAvailableVehicles">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-label">Total Bookings</div>
+        <div class="stat-value" id="statTotalBookings">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-value" id="statRevenue" style="font-size:24px">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-label">Customers</div>
+        <div class="stat-value" id="statCustomers">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="statPending">—</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="bookings" onclick="App.switchAdminTab('bookings')">Bookings</div>
+      <div class="tab" data-tab="vehicles" onclick="App.switchAdminTab('vehicles')">Vehicles</div>
+      <div class="tab" data-tab="users" onclick="App.switchAdminTab('users')">Users</div>
+    </div>
+
+    <!-- Bookings Tab -->
+    <div class="tab-panel active" id="tab-bookings">
+      <div id="adminBookingsTable"></div>
+    </div>
+
+    <!-- Vehicles Tab -->
+    <div class="tab-panel" id="tab-vehicles">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+        <button class="btn btn-primary" onclick="App.openAddVehicleModal()">+ Add Vehicle</button>
+      </div>
+      <div id="adminVehiclesTable"></div>
+    </div>
+
+    <!-- Users Tab -->
+    <div class="tab-panel" id="tab-users">
+      <div id="adminUsersTable"></div>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div id="page-login" class="page" style="padding:0;max-width:100%">
+    <div class="auth-container">
+      <div class="auth-box">
+        <div class="auth-logo">DRIVE.</div>
+        <div class="auth-subtitle">Sign in to your account</div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••"
+            onkeydown="if(event.key==='Enter') App.submitLogin()">
+        </div>
+
+        <button id="loginBtn" class="btn btn-primary w-full" onclick="App.submitLogin()" style="padding:12px;font-size:14px">
+          Sign In
+        </button>
+
+        <div class="form-divider">or</div>
+
+        <p style="text-align:center;font-size:13px;color:var(--text2)">
+          Don't have an account?
+          <a href="#" data-page="register" style="color:var(--accent);text-decoration:none"> Create one</a>
+        </p>
+
+        <div style="margin-top:24px;padding:16px;background:var(--bg3);border-radius:8px;font-size:12px;color:var(--text3)">
+          <strong style="color:var(--text2)">Demo Admin:</strong><br>
+          Email: admin@rentalcar.com | Password: admin123
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== REGISTER PAGE ===== -->
+  <div id="page-register" class="page" style="padding:0;max-width:100%">
+    <div class="auth-container">
+      <div class="auth-box">
+        <div class="auth-logo">DRIVE.</div>
+        <div class="auth-subtitle">Create your free account</div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Min 6 characters">
+        </div>
+
+        <button id="registerBtn" class="btn btn-primary w-full" onclick="App.submitRegister()" style="padding:12px;font-size:14px">
+          Create Account
+        </button>
+
+        <div class="form-divider">or</div>
+
+        <p style="text-align:center;font-size:13px;color:var(--text2)">
+          Already have an account?
+          <a href="#" data-page="login" style="color:var(--accent);text-decoration:none"> Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Vehicle Detail Modal -->
+<div class="modal-overlay" id="vehicleModal" onclick="if(event.target===this) App.closeModal('vehicleModal')">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">VEHICLE DETAILS</div>
+      <button class="btn-icon" onclick="App.closeModal('vehicleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="vehicleModalContent"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="App.closeModal('vehicleModal')">Close</button>
+      <button id="vehicleModalAction" class="btn btn-primary" onclick="">Book Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal" onclick="if(event.target===this) App.closeModal('bookingModal')">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-header">
+      <div class="modal-title">BOOK VEHICLE</div>
+      <button class="btn-icon" onclick="App.closeModal('bookingModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="bookingModalContent"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="App.closeModal('bookingModal')">Cancel</button>
+      <button id="bookingSubmitBtn" class="btn btn-primary">✅ Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Vehicle Form Modal (Admin) -->
+<div class="modal-overlay" id="vehicleFormModal" onclick="if(event.target===this) App.closeModal('vehicleFormModal')">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <div class="modal-title" id="vehicleFormTitle">ADD VEHICLE</div>
+      <button class="btn-icon" onclick="App.closeModal('vehicleFormModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="vehicleForm" onsubmit="event.preventDefault()">
+        <input type="hidden" id="vehicleFormId">
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Vehicle Name *</label>
+            <input type="text" id="vfName" placeholder="e.g. Swift Dzire" required>
+          </div>
+          <div class="form-group">
+            <label>Type *</label>
+            <select id="vfType">
+              <option value="car">Car</option>
+              <option value="suv">SUV</option>
+              <option value="bike">Bike</option>
+              <option value="truck">Truck</option>
+              <option value="van">Van</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Brand *</label>
+            <input type="text" id="vfBrand" placeholder="e.g. Maruti" required>
+          </div>
+          <div class="form-group">
+            <label>Model *</label>
+            <input type="text" id="vfModel" placeholder="e.g. Dzire VXI">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Year *</label>
+            <input type="number" id="vfYear" placeholder="2023" min="2000" max="2030" required>
+          </div>
+          <div class="form-group">
+            <label>Price per Day (₹) *</label>
+            <input type="number" id="vfPrice" placeholder="1200" min="0" step="50" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Fuel Type</label>
+            <select id="vfFuel">
+              <option value="petrol">Petrol</option>
+              <option value="diesel">Diesel</option>
+              <option value="electric">Electric</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Seats</label>
+            <input type="number" id="vfSeats" value="5" min="1" max="50">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Transmission</label>
+            <select id="vfTransmission">
+              <option value="manual">Manual</option>
+              <option value="automatic">Automatic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="vfStatus">
+              <option value="available">Available</option>
+              <option value="rented">Rented</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="vfDesc" placeholder="Brief vehicle description..."></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="App.closeModal('vehicleFormModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="App.submitVehicleForm()">💾 Save Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST CONTAINER ==================== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
